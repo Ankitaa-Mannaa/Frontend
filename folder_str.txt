@@ -1,0 +1,17 @@
+src/
+├── assets/
+│   └── react.svg
+├── components/
+│   ├── Header.jsx
+│   ├── Sidebar.jsx
+│   ├── LeadCard.jsx
+│   └── TaskCard.jsx
+├── context/
+│   └── ThemeContext.jsx
+├── layouts/
+│   └── DashboardLayout.jsx
+├── pages/
+│   └── Dashboard.jsx
+├── App.jsx
+├── index.css
+└── main.jsx
