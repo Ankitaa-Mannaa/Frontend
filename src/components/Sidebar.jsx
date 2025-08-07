@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { FiHome, FiBarChart2, FiSettings } from "react-icons/fi";
+import { Home, BarChart2, Settings } from "lucide-react";
 
 const Sidebar = ({ isOpen, onHover, onLeave }) => {
   return (
@@ -8,21 +7,28 @@ const Sidebar = ({ isOpen, onHover, onLeave }) => {
       onMouseLeave={onLeave}
       className={`h-screen bg-white dark:bg-gray-900 text-gray-800 dark:text-white
         transition-all duration-300 ease-in-out shadow-lg
-        ${isOpen ? 'w-64' : 'w-16'} overflow-hidden fixed z-20`}
+        ${isOpen ? 'w-72' : 'w-20'} overflow-hidden fixed z-20 flex flex-col justify-center items-center`}
     >
-      <div className="p-4 space-y-6">
-        <SidebarItem icon={<FiHome size={20} />} label="Dashboard" isOpen={isOpen} />
-        <SidebarItem icon={<FiBarChart2 size={20} />} label="Reports" isOpen={isOpen} />
-        <SidebarItem icon={<FiSettings size={20} />} label="Settings" isOpen={isOpen} />
-      </div>
+      <nav className="flex flex-col items-center gap-10">
+        <SidebarItem icon={<Home className="w-6 h-6" />} label="Dashboard" isOpen={isOpen} />
+        <SidebarItem icon={<BarChart2 className="w-6 h-6" />} label="Reports" isOpen={isOpen} />
+        <SidebarItem icon={<Settings className="w-6 h-6" />} label="Settings" isOpen={isOpen} />
+      </nav>
     </aside>
   );
 };
 
 const SidebarItem = ({ icon, label, isOpen }) => (
-  <div className="flex items-center gap-3 p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-all">
-    <div>{icon}</div>
-    {isOpen && <span className="whitespace-nowrap text-sm">{label}</span>}
+  <div className="flex items-center justify-center gap-4 group cursor-pointer transition-all">
+    <div className="w-14 h-14 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center
+                    text-gray-700 dark:text-white group-hover:bg-sky-500 group-hover:text-white transition-colors">
+      {icon}
+    </div>
+    {isOpen && (
+      <span className="text-sm font-medium text-gray-800 dark:text-white transition-opacity duration-300">
+        {label}
+      </span>
+    )}
   </div>
 );
 
