@@ -8,8 +8,9 @@ export default {
   theme: {
   extend: {
     colors: {
-      light: '#f6f7fb',
-      dark: '#0f0f1c',
+      light: '#dde0ebff',
+      dark: '#121228ff',
+      carddark: '#2b273dff',
     },
   },
 },

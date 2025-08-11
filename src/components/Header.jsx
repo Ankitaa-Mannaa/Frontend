@@ -1,55 +1,66 @@
-import { useTheme } from "../context/ThemeContext";
-import { MoonIcon, SunIcon } from "@heroicons/react/24/solid";
-import { Bell } from "lucide-react";
+import { useState } from "react";
+import NewTaskModal from "../components/NewTaskModal";
 
 const Header = () => {
-  const { theme, toggleTheme } = useTheme();
+  const [showModal, setShowModal] = useState(false);
 
   return (
-    <header className="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-[#0f0e26] to-[#0a0a1a] text-white">
+    <header className="flex justify-between items-center px-9 py-7 bg-light dark:bg-dark text-black dark:text-white">
       
       {/* Left - Title + Stat */}
-      <div className="flex items-center gap-6">
-        <h1 className="text-6xl font-bold tracking-wide">WORK AREA</h1>
-      
-        {/* Stat block */}
-        <div className="flex flex-col items-start">
-          <span className="text-4xl font-extrabold text-green-400 leading-none">34</span>
-          <span className="text-xs text-white uppercase tracking-wide">Deals</span>
-        </div>
-        <div className="flex flex-col items-start">
-          <span className="text-4xl font-extrabold text-red-400 leading-none">20</span>
-          <span className="text-xs text-white uppercase tracking-wide">Won</span>
-        </div>
-        <div className="flex flex-col items-start">
-          <span className="text-4xl font-extrabold text-green-400 leading-none">3</span>
-          <span className="text-xs text-white uppercase tracking-wide">Lost</span>
-        </div>
-      </div>
+      <div className="flex items-center gap-8">
+        <h1 className="text-6xl tracking-widest dark:text-white text-blue-900">WORK AREA</h1>
 
-      {/* Right - Toggle, Bell, Avatar */}
-      <div className="flex items-center gap-4">
+
+        {/* new task Button */}
+        <div>
+          <div>
         <button
-          onClick={toggleTheme}
-          className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition"
+          onClick={() => setShowModal(true)}
+          className="flex items-center gap-3 bg-white dark:bg-white px-5 py-2 rounded-full shadow-lg hover:bg-gray-100 transition-all duration-300"
         >
-          {theme === "light" ? (
-            <MoonIcon className="h-5 w-5 text-white" />
-          ) : (
-            <SunIcon className="h-5 w-5 text-white" />
-          )}
-        </button>
+          {/* Left circular + icon */}
+          <div className="w-12 h-12 flex items-center justify-center rounded-full bg-gray-200"
+            style={{ position: "relative", left: "-10px", top: "0px" }}>
+              <span className="text-gray-500 text-5xl"
+              style={{ position: "relative", left: "0px", top: "-5px" }}
+              >+</span>
+          </div>
 
-        <button className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20">
-          <Bell className="w-5 h-5" />
+          {/* Right text */}
+          <span className="text-gray-700 text-l font-medium">New Task</span>
         </button>
-
-        <img
-          src="/vite.svg"
-          alt="User"
-          className="w-10 h-10 rounded-full object-cover border-2 border-white"
-        />
       </div>
+      </div>
+
+      {/* Modal */}
+      <NewTaskModal isOpen={showModal} onClose={() => setShowModal(false)} />
+      
+
+        {/* Stat block */}
+        <div className="flex items-center gap-20"
+          style={{ position: "relative", left: "60px", top: "0px" }}>
+        <div className="flex flex items-center gap-2 items-start">
+          <span className="text-6xl dark:text-white text-blue-900">34</span>
+          <span className="text-2xl text-gray-400"
+          style={{ position: "relative", left: "-5px", top: "18px" }}>
+          Deals</span>
+        </div>
+        <div className="flex flex items-center gap-2 items-start">
+          <span className="text-6xl dark:text-white text-blue-900">20</span>
+          <span className="text-2xl text-gray-400"
+          style={{ position: "relative", left: "-5px", top: "18px" }}>
+          Won</span>
+        </div>
+        <div className="flex flex items-center gap-2 items-start">
+          <span className="text-6xl dark:text-white text-blue-900">3</span>
+          <span className="text-2xl text-gray-400"
+          style={{ position: "relative", left: "-5px", top: "18px" }}>
+          Lost</span>
+        </div>
+        </div>
+      </div>
+
     </header>
   );
 };
