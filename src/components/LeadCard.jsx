@@ -1,10 +1,10 @@
-import { FiExternalLink } from "react-icons/fi";
+import { ArrowUpRight } from "lucide-react";
 
 const LeadCard = ({
   name = "Jan Doe",
   role = "Marketing Director at Microsoft",
   avatar = "/vite.svg",
-  tags = ["Hot Interest"],
+  tags = ["🔥 Hot Client"],
   source = ["LinkedIn", "Facebook"],
 }) => {
   return (
@@ -27,15 +27,15 @@ const LeadCard = ({
         {/* Top-right circular link button - moved outside clipped area */}
         <button
           onClick={() => alert("Redirecting to profile...")}
-          className="w-[58px] h-[58px] border border-black/10 dark:border-white/30 bg-transparent rounded-full flex items-center justify-center text-gray-600 dark:text-white hover:text-white hover:bg-sky-500 dark:hover:bg-sky-500 transition-colors shadow-md absolute top-[8px] right-[7px]"
+          className="w-14 h-14 border border-black/10 dark:border-white/30 bg-transparent rounded-full flex items-center justify-center text-gray-600 dark:text-white transition-colors shadow-md absolute top-[8px] right-[7px]"
         >
-          <FiExternalLink className="w-[25px] h-[25px]" />
+          <ArrowUpRight className="w-5 h-5" />
         </button>
 
         {/* Fill the wrapper exactly to keep all cards same height */}
         <div
           className="absolute inset-0 bg-white dark:bg-carddark p-6 rounded-[2rem] shadow-xl
-                     text-blue-900 dark:text-white flex flex-col justify-between overflow-hidden
+                     text-font dark:text-white flex flex-col justify-between overflow-hidden
                      transition-transform hover:scale-105 duration-300"
           style={{ clipPath: "url(#leadCardClip)" }}
         >
@@ -44,15 +44,15 @@ const LeadCard = ({
             <img
               src={avatar}
               alt="avatar"
-              className="w-16 h-16 rounded-full object-cover mb-3"
+              className="w-14 h-14 rounded-full object-cover mb-3"
               style={{ top: "-20px", left: "-7px", position: "relative" }}
             />
             <div
               className="min-w-0"
               style={{ top: "-10px", left: "0px", position: "relative" }}
             >
-              <h4 className="text-3xl truncate">{name}</h4>
-              <p className="text-l text-blue-700 dark:text-gray-400 line-clamp-2">
+              <h4 className="text-2xl truncate">{name}</h4>
+              <p className="text-l text-font dark:text-gray-400 line-clamp-2">
                 {role}
               </p>
             </div>
@@ -63,7 +63,7 @@ const LeadCard = ({
             <div className="flex justify-between items-end">
               {/* Left side - Source */}
               <div style={{ top: "5px", left: "3px", position: "relative" }}>
-                <p className="text-blue-700 dark:text-gray-400 text-sm mb-2">
+                <p className="text-font dark:text-gray-400 text-sm mb-2">
                   Source
                 </p>
                 <div
@@ -73,7 +73,7 @@ const LeadCard = ({
                   {source.map((src, i) => (
                     <span
                       key={i}
-                      className="bg-gray-700 text-white px-4 py-2 rounded-full text-xs"
+                      className="bg-gray-200 dark:bg-gray-700 text-font dark:text-white px-4 py-2 rounded-full text-xs"
                     >
                       {src}
                     </span>
@@ -92,7 +92,7 @@ const LeadCard = ({
                       position: "relative",
                     }}
                   >
-                    <span className="text-blue-700 dark:text-gray-400 text-sm">
+                    <span className="text-font dark:text-gray-400 text-sm">
                       {tags[0]}
                     </span>
                   </div>

@@ -21,22 +21,33 @@ const DashboardLayout = ({ children }) => {
   }, [theme]);
 
   return (
-    <div className="flex min-h-screen bg-light dark:bg-dark transition-all">
-      <Sidebar isOpen={sidebarOpen} onHover={handleHover} onLeave={handleLeave} />
+    <div className="flex h-screen overflow-hidden bg-light dark:bg-dark transition-all">
+      {/* Sidebar */}
+      <Sidebar
+        isOpen={sidebarOpen}
+        onHover={handleHover}
+        onLeave={handleLeave}
+      />
 
-      <main className={`transition-all duration-300 ease-in-out flex-1 ${sidebarOpen ? "ml-72" : "ml-20"}`}>
-        <div className="py-12 px-10 sm:px-6 lg:px-8"
-        style= {{position:"relative", left:"29px", top:"-1px" }}>
-        <TopBar />
-          </div>
-        <div 
-        style= {{position:"relative", left:"35px", top:"-10px" }}> 
-        <Header />
+      {/* Main content area */}
+      <main
+        className={`transition-all duration-300 ease-in-out flex flex-col ${
+          sidebarOpen ? "ml-72" : "ml-20"
+        } w-full`}
+      >
+        {/* Fixed top section */}
+        <div className="px-16 pt-12">
+          <TopBar />
         </div>
-        <div className="py-6 px-4 sm:px-6 lg:px-8 space-y-10">
+
+        <div className="px-6 mt-8 mb-2">
+          <Header />
+        </div>
+
+        {/* Scrollable content area */}
+        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-10">
           {children}
         </div>
-        
       </main>
     </div>
   );

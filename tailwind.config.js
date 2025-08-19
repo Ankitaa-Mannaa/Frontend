@@ -9,8 +9,10 @@ export default {
   extend: {
     colors: {
       light: '#dde0ebff',
-      dark: '#121228ff',
+      dark: '#100C25',
       carddark: '#2b273dff',
+      font: '#1C0A6B',
+
     },
   },
 },
