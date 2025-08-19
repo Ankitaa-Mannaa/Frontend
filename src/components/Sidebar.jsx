@@ -1,28 +1,51 @@
-import { useState } from "react";
-import { FiHome, FiBarChart2, FiSettings } from "react-icons/fi";
+import menuLight from '../assets/Menu light.png';
+import menuDark from '../assets/Menu dark.png';
+import logoLight from '../assets/Logo light.png';
+import logoDark from '../assets/Logo dark.png';
+import { ArrowLeftIcon } from 'lucide-react';
 
-const Sidebar = ({ isOpen, onHover, onLeave }) => {
+const Sidebar = () => {
   return (
     <aside
-      onMouseEnter={onHover}
-      onMouseLeave={onLeave}
-      className={`h-screen bg-white dark:bg-gray-900 text-gray-800 dark:text-white
-        transition-all duration-300 ease-in-out shadow-lg
-        ${isOpen ? 'w-64' : 'w-16'} overflow-hidden fixed z-20`}
+      className="h-screen w-auto bg-light dark:bg-dark text-gray-800 dark:text-white
+        fixed z-20 flex flex-col items-center p-8"
     >
-      <div className="p-4 space-y-6">
-        <SidebarItem icon={<FiHome size={20} />} label="Dashboard" isOpen={isOpen} />
-        <SidebarItem icon={<FiBarChart2 size={20} />} label="Reports" isOpen={isOpen} />
-        <SidebarItem icon={<FiSettings size={20} />} label="Settings" isOpen={isOpen} />
+      {/* Top Section (Logo + Arrow) */}
+      <div className="flex flex-col items-center pt-10 gap-16">
+        {/* Logo */}
+        <img src={logoLight} alt="Logo" className="block dark:hidden w-14 h-14" />
+        <img src={logoDark} alt="Logo" className="hidden dark:block w-14 h-14" />
+
+        {/* Arrow Button */}
+        <div className="w-14 h-14 rounded-full flex items-center justify-center
+                        bg-white dark:bg-gray-700">
+          <ArrowLeftIcon className="w-5 h-5 text-black dark:text-gray-300" />
+        </div>
       </div>
+
+      {/* Navigation Items */}
+      <nav className="flex flex-col items-center flex-grow justify-center">
+        <SidebarItem
+          lightIcon={menuLight}
+          darkIcon={menuDark}
+          label="Menu"
+        />
+      </nav>
     </aside>
   );
 };
 
-const SidebarItem = ({ icon, label, isOpen }) => (
-  <div className="flex items-center gap-3 p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-all">
-    <div>{icon}</div>
-    {isOpen && <span className="whitespace-nowrap text-sm">{label}</span>}
+const SidebarItem = ({ lightIcon, darkIcon, label }) => (
+  <div className="flex flex-col items-center gap-2 cursor-pointer transition-all">
+    {/* Icon */}
+    <div className="w-auto h-full rounded-full flex items-center justify-center">
+      <img src={lightIcon} alt={label} className="block dark:hidden w-[60px] h-full" />
+      <img src={darkIcon} alt={label} className="hidden dark:block w-auto h-full" />
+    </div>
+    {/* Label */}
+    <span className="text-sm font-medium text-gray-800 dark:text-white">
+      {label}
+    </span>
   </div>
 );
 

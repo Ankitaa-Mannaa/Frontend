@@ -33,7 +33,7 @@ const NewTaskModal = ({ isOpen, onClose }) => {
               <option>Completed</option>
             </select>
           </div>
-          <button type="submit" className="w-full bg-primary text-white py-2 rounded-md hover:bg-blue-700">Add Task</button>
+          <button type="submit" className="w-full bg-font text-white py-2 rounded-md hover:bg-blue-700">Add Task</button>
         </form>
       </div>
     </div>
