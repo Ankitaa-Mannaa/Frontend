@@ -24,7 +24,7 @@ const LeadCard = ({
 
       {/* main card */}
       <div className="relative w-[332px] h-[275px] overflow-visible">
-        {/* Top-right circular link button - moved outside clipped area */}
+        {/* Top-right circular link button */}
         <button
           onClick={() => alert("Redirecting to profile...")}
           className="w-14 h-14 border border-black/10 dark:border-white/30 bg-transparent rounded-full flex items-center justify-center text-gray-600 dark:text-white transition-colors shadow-md absolute top-[8px] right-[7px]"
@@ -32,7 +32,6 @@ const LeadCard = ({
           <ArrowUpRight className="w-5 h-5" />
         </button>
 
-        {/* Fill the wrapper exactly to keep all cards same height */}
         <div
           className="absolute inset-0 bg-white dark:bg-carddark p-6 rounded-[2rem] shadow-xl
                      text-font dark:text-white flex flex-col justify-between overflow-hidden
